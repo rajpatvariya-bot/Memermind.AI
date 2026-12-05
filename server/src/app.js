@@ -50,7 +50,6 @@ export function createApp() {
     credentials: true,
     origin(origin, callback) {
       if (!origin || allowedOrigins.has(origin)) return callback(null, true);
-      if (origin.endsWith('.vercel.app')) return callback(null, true);
       if (!production) {
         try {
           const parsed = new URL(origin);

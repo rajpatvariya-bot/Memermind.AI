@@ -8,10 +8,10 @@ export function hasMongoUri(value = process.env.MONGODB_URI) {
 /** Connect before serving requests so configured persistence cannot silently degrade to memory. */
 export async function connectDatabase(uri = process.env.MONGODB_URI) {
   if (!hasMongoUri(uri)) return false;
-  if (mongoose.connection.readyState >= 1) return true;
+  if (mongoose.connection.readyState === 1) return true;
 
   try {
-    await mongoose.connect(uri.trim(), { serverSelectionTimeoutMS: 8_000 });
+    await mongoose.connect(uri.trim(), { serverSelectionTimeoutMS: 8000, maxPoolSize: 5 });
     return true;
   } catch (error) {
     // Never include the connection string or raw driver error in logs/responses.
