@@ -48,7 +48,7 @@ export default function App() {
         <div className="topbar-right">
           <StatusPill status={health} />
           {!authLoading && (user ? <button type="button" className="session-button" onClick={signOut}><span>{user.displayName}</span><LogOut size={14} /></button> : <Link className="topbar-signin" to="/login">Sign in</Link>)}
-          <button type="button" className="help-button" title="Real model actions require a configured backend provider." onClick={() => setToast(health?.ai?.enabled ? `Generative AI is connected through ${health.ai.provider} using ${health.ai.model}.` : 'Real AI is not configured. Set AI_PROVIDER and GEMINI_API_KEY in server/.env. Offline examples are labeled and are not generative AI.')}><CircleHelp size={17} /></button>
+          <button type="button" className="help-button" title="About the AI connection" onClick={() => setToast(health?.ai?.enabled ? `Generative AI is connected through ${health.ai.provider} using ${health.ai.model}.` : 'Real AI is not configured. Set AI_PROVIDER and GEMINI_API_KEY in server/.env. Offline examples are labeled and are not generative AI.')}><CircleHelp size={17} /></button>
         </div>
       </header>
 
@@ -61,7 +61,7 @@ export default function App() {
         <Route path="/dashboard" element={<RequireUser user={user} loading={authLoading}><UserDashboard onRemix={(meme) => navigate('/explore', { state: { meme } })} /></RequireUser>} />
         <Route path="/admin" element={<RequireAdmin user={user} loading={authLoading}><AdminDashboard /></RequireAdmin>} />
         <Route path="/forbidden" element={<ForbiddenPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
 
       {toast && <div className="toast-message" role="status">{toast}</div>}
@@ -89,6 +89,10 @@ function RouteLoading() { return <main className="route-loading"><span className
 
 function ForbiddenPage() {
   return <main className="auth-page"><section className="auth-card forbidden-card"><span className="auth-mark">403</span><span className="section-kicker">RESTRICTED AREA</span><h1>This space is private.</h1><p>Your account does not have administrator access.</p><Link className="button-primary auth-submit" to="/dashboard">Back to my dashboard</Link></section></main>;
+}
+
+function NotFoundPage() {
+  return <main className="auth-page"><section className="auth-card forbidden-card"><span className="auth-mark">404</span><span className="section-kicker">NOT FOUND</span><h1>Page not found.</h1><p>The page you are looking for does not exist.</p><Link className="button-primary auth-submit" to="/">Back to home</Link></section></main>;
 }
 
 function CommunityPage({ setToast }) {
